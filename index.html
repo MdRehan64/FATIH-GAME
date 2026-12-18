@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>FATIH: Siege of Constantinople 1453</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ================= 1. HOME SCREEN ================= -->
+    <section id="screen-home" class="screen">
+        <!-- Full-bleed SVG skyline of Constantinople at sunset -->
+        <svg class="skyline-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#070b15" />
+                    <stop offset="42%" stop-color="#1d2140" />
+                    <stop offset="72%" stop-color="#6b2333" />
+                    <stop offset="92%" stop-color="#c46635" />
+                    <stop offset="100%" stop-color="#0d192d" />
+                </linearGradient>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d2b49" />
+                    <stop offset="100%" stop-color="#070d1a" />
+                </linearGradient>
+            </defs>
+            <rect width="1600" height="900" fill="url(#sunsetGrad)" />
+            <!-- Sun glow -->
+            <circle cx="800" cy="650" r="220" fill="#e69138" opacity="0.22" />
+            <!-- Crescent moon -->
+            <path d="M1260 150 A52 52 0 1 0 1320 220 A42 42 0 1 1 1260 150 Z" fill="#f8dfa0" opacity="0.88" />
+            <!-- Stars -->
+            <g fill="#f8dfa0" opacity="0.65">
+                <circle cx="210" cy="140" r="2" />
+                <circle cx="390" cy="95" r="1.5" />
+                <circle cx="580" cy="180" r="2" />
+                <circle cx="960" cy="110" r="1.8" />
+                <circle cx="1110" cy="175" r="1.5" />
+                <circle cx="1440" cy="130" r="2.2" />
+            </g>
+            <!-- Constantinople silhouette: Walls, Hagia Sophia dome & minarets -->
+            <path
+                d="M0 730 L120 710 L180 715 L220 680 L250 680 L250 660 L275 660 L275 680 L340 685 L430 670 L450 620 L465 620 L470 500 L480 500 L485 620 L515 620 Q590 520 670 620 L700 620 L705 495 L715 495 L720 620 L760 635 L830 645 L880 620 L905 620 L905 655 L970 665 L1030 640 L1030 615 L1045 615 L1045 640 L1140 665 L1210 645 L1240 650 L1280 690 L1420 705 L1600 725 L1600 760 L0 760 Z"
+                fill="#090e1c" />
+            <!-- Theodosian Wall Towers -->
+            <g fill="#0c1222">
+                <rect x="130" y="670" width="32" height="75" />
+                <rect x="330" y="665" width="36" height="80" />
+                <rect x="960" y="645" width="34" height="95" />
+                <rect x="1190" y="635" width="38" height="105" />
+                <rect x="1370" y="665" width="32" height="85" />
+            </g>
+            <!-- Golden Horn Sea -->
+            <rect x="0" y="755" width="1600" height="145" fill="url(#seaGrad)" />
+            <g stroke="#f0c96d" stroke-opacity="0.22" stroke-width="2">
+                <line x1="650" y1="785" x2="950" y2="785" />
+                <line x1="700" y1="815" x2="900" y2="815" />
+                <line x1="740" y1="845" x2="860" y2="845" />
+            </g>
+        </svg>
+
+        <div class="home-card">
+            <!-- Ottoman Crest -->
+            <svg class="ottoman-crest" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" fill="rgba(124,24,36,0.55)" stroke="#d4a843" stroke-width="2.5" />
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#d4a843" stroke-width="1" stroke-dasharray="4 3" />
+                <path d="M54 24 A24 24 0 1 0 74 66 A19 19 0 1 1 54 24 Z" fill="#f8dfa0" />
+                <polygon points="68,42 71,49 78,49 72,53 74,60 68,56 62,60 64,53 58,49 65,49" fill="#f8dfa0" />
+            </svg>
+            <div class="siege-dates">6 April – 29 May 1453</div>
+            <h1 class="home-title">FATIH</h1>
+            <p class="home-subtitle">Siege of Constantinople 1453</p>
+
+            <nav class="home-menu" aria-label="Main Menu">
+                <button id="btn-play" class="btn-primary">Play</button>
+                <button id="btn-howto">How to play</button>
+                <button id="btn-units">Units and foes</button>
+                <button id="btn-history">History</button>
+                <button id="btn-settings">Settings</button>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ================= 2. HOW TO PLAY ================= -->
+    <section id="screen-howto" class="screen info-screen" hidden>
+        <div class="info-header">
+            <h2>How to Play</h2>
+            <button data-nav="home">Back</button>
+        </div>
+
+        <div class="panel">
+            <h3>Objective</h3>
+            <p>You are <strong>Sultan Mehmed II</strong> (age 21) commanding the Ottoman siege camp outside
+                Constantinople.
+                Byzantine, Genoese, and Venetian defenders sortie from the city gate at the top-right and march along
+                the road
+                toward your camp at the bottom-left.</p>
+            <p>Survive all <strong>10 waves</strong> from 6 April to 29 May 1453. Your camp has <strong>20
+                    health</strong>—normal foes cost 1 health if they reach the camp, while Giustiniani costs 10.</p>
+        </div>
+
+        <div class="panel">
+            <h3>Building &amp; Upgrading Towers</h3>
+            <ol>
+                <li>Select a unit in the bottom dock (or press keys <strong>1–4</strong>).</li>
+                <li>Tap open ground on the map (green tile) to build. Road, sea, walls, and the camp cannot be built on.
+                </li>
+                <li>Tap any placed tower to <strong>Upgrade</strong> (up to Level 3) or <strong>Sell</strong> for 60% of
+                    total
+                    akçe spent.</li>
+            </ol>
+        </div>
+
+        <div class="panel">
+            <h3>Sultan Powers (Scale with Sultan Level)</h3>
+            <div class="power-row">
+                <div class="power-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8dfa0" stroke-width="2">
+                        <path d="M4 20L18 6M14 4l6 6M20 20L6 6M10 4L4 10" />
+                    </svg>
+                </div>
+                <div>
+                    <strong>Fatih's Command (Q)</strong>
+                    <p>All towers fire 2x faster for 6 + 0.5×level seconds. Cooldown: 28s.</p>
+                </div>
+            </div>
+            <div class="power-row">
+                <div class="power-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8dfa0" stroke-width="2">
+                        <path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                        <path d="M9 8h6M9 12h6M9 16h4" />
+                    </svg>
+                </div>
+                <div>
+                    <strong>Imperial Decree (W)</strong>
+                    <p>Freezes every enemy on the battlefield for 3 + 0.3×level seconds. Once per wave.</p>
+                </div>
+            </div>
+            <div class="power-row">
+                <div class="power-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8dfa0" stroke-width="2">
+                        <path d="M3 16l3 4h12l3-4H3zM12 4v12M12 5l6 5-6 3" />
+                    </svg>
+                </div>
+                <div>
+                    <strong>Ships over Land (E)</strong>
+                    <p>Arm and tap a lane. A war galley sails across at 900px/s, dealing heavy scaled damage in a 76px
+                        band.
+                        Cooldown: 24s.</p>
+                </div>
+            </div>
+            <div class="power-row">
+                <div class="power-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8dfa0" stroke-width="2">
+                        <ellipse cx="12" cy="8" rx="7" ry="3" />
+                        <path d="M5 8v8c0 1.7 3.1 3 7 3s7-1.3 7-3V8" />
+                        <path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
+                    </svg>
+                </div>
+                <div>
+                    <strong>Mehter March (R)</strong>
+                    <p>Stuns all enemies for 2s, then slows them by 30%, boosts all towers' attack speed by +50%, and
+                        swells the
+                        Mehter music. Once per wave.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Mehter Band &amp; Armor Tips</h3>
+            <p><strong>Mehter Band:</strong> Does not attack directly, but radiates a war-music aura that speeds up
+                nearby
+                towers (+15% / +30% / +45%), slows enemies at Level 2+, and adds +15% bonus damage vulnerability at
+                Level 3.
+                Overlapping bands do not stack—the strongest active band applies.</p>
+            <p><strong>Armor Tip:</strong> Armor reduces each hit by its armor value (minimum 25% of damage). <em>Sipahi
+                    Horse
+                    Archers</em> fire very rapidly but struggle against armored knights; pair them with <em>Orban's
+                    Great
+                    Cannon</em> or a Level 3 <em>Mehter Band</em>.</p>
+        </div>
+    </section>
+
+    <!-- ================= 3. UNITS AND FOES ================= -->
+    <section id="screen-units" class="screen info-screen" hidden>
+        <div class="info-header">
+            <h2>Units and Foes</h2>
+            <button data-nav="home">Back</button>
+        </div>
+        <h3 class="font-head" style="color:var(--gold-300); margin-bottom:10px;">Ottoman Siege Units</h3>
+        <div id="units-towers-grid" class="cards-grid"></div>
+        <h3 class="font-head" style="color:var(--gold-300); margin-bottom:10px;">Constantinople Defenders</h3>
+        <div id="units-enemies-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- ================= 4. HISTORY ================= -->
+    <section id="screen-history" class="screen info-screen" hidden>
+        <div class="info-header">
+            <h2>History of 1453</h2>
+            <button data-nav="home">Back</button>
+        </div>
+
+        <div class="panel">
+            <h3>The 53-Day Siege</h3>
+            <p>On 6 April 1453, 21-year-old Sultan Mehmed II ("Fatih", the Conqueror) arrayed the Ottoman army before
+                the
+                triple Theodosian Walls of Constantinople. For 53 days, artillery barrages, mining operations, and
+                fierce
+                sorties tested both armies until the city fell on 29 May 1453. In this game, you command the defence of
+                the
+                Ottoman siege camp against those desperate sorties.</p>
+        </div>
+
+        <div class="panel">
+            <h3>Orban's Great Cannon</h3>
+            <p>Master gunfounder Orban cast massive bronze bombards capable of hurling stone shot weighing hundreds of
+                kilograms. Their thunderous fire battered the ancient walls and shattered armored formations.</p>
+        </div>
+
+        <div class="panel">
+            <h3>Ships Hauled Overland (22 April 1453)</h3>
+            <p>Blocked from entering the Golden Horn by a massive iron chain boom, Mehmed II ordered greased wooden
+                rollers
+                laid across the hills behind Galata. In a single night on 22 April, Ottoman crews hauled dozens of war
+                galleys
+                overland into the harbor, outflanking the defenders.</p>
+        </div>
+
+        <div class="panel">
+            <h3>Janissaries, Sipahis &amp; the Mehter Band</h3>
+            <p>The elite Janissary infantry fought with matchlock muskets and discipline, while Sipahi cavalry harassed
+                enemy
+                flanks with rapid horse archery. Behind them marched the <em>Mehter</em>—the world's oldest military
+                band—whose
+                booming <em>kös</em> drums and piercing <em>zurna</em> inspired Ottoman troops and struck dread into
+                foes.</p>
+        </div>
+
+        <div class="panel">
+            <h3>Giovanni Giustiniani Longo</h3>
+            <p>The Genoese captain Giovanni Giustiniani led the defence of the shattered Mesoteichion walls with
+                extraordinary
+                skill. During the final assault on 29 May, Giustiniani was gravely wounded and carried from the
+                ramparts,
+                breaking the defenders' morale at the decisive hour.</p>
+        </div>
+    </section>
+
+    <!-- ================= 5. SETTINGS ================= -->
+    <section id="screen-settings" class="screen info-screen" hidden>
+        <div class="info-header">
+            <h2>Settings</h2>
+            <button data-nav="home">Back</button>
+        </div>
+
+        <div class="panel">
+            <div class="setting-row">
+                <div>
+                    <strong>Mehter Music</strong>
+                    <p style="margin:0; font-size:0.88rem; color:var(--parchment-dim);">Looping background march (synced
+                        with HUD
+                        &amp; M key)</p>
+                </div>
+                <button id="settings-music-toggle" class="switch-btn is-on">ON</button>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Music Volume</strong>
+                    <p id="settings-volume-label" style="margin:0; font-size:0.88rem; color:var(--parchment-dim);">80%
+                    </p>
+                </div>
+                <input id="settings-volume-slider" type="range" min="0" max="100" value="80"
+                    aria-label="Music Volume" />
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Sound Effects</strong>
+                    <p style="margin:0; font-size:0.88rem; color:var(--parchment-dim);">Muskets, cannons, kös drums, and
+                        powers
+                    </p>
+                </div>
+                <button id="settings-sfx-toggle" class="switch-btn is-on">ON</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. GAME SCREEN ================= -->
+    <section id="screen-game" class="screen" hidden>
+        <header class="hud">
+            <div class="hud-group">
+                <button id="hud-menu-btn" class="hud-btn" title="Pause Menu (P)">Menu</button>
+                <button id="hud-music-btn" class="hud-btn" title="Toggle Music (M)" aria-label="Toggle Music">
+                    <svg id="hud-speaker-svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.25" />
+                        <path class="speaker-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+                        <line class="speaker-slash" x1="3" y1="3" x2="21" y2="21" stroke="#e24b4b" stroke-width="2.5"
+                            hidden />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="hud-group">
+                <div class="hud-stat" title="Akçe">
+                    <span style="color:var(--gold-400);">Akçe</span>
+                    <strong id="hud-akce">240</strong>
+                </div>
+                <div class="hud-stat" title="Camp Health">
+                    <span style="color:#e76e6e;">Camp</span>
+                    <strong id="hud-health">20</strong>
+                </div>
+                <div class="hud-stat" title="Wave">
+                    <span>Wave</span>
+                    <strong id="hud-wave">0/10</strong>
+                </div>
+            </div>
+
+            <div class="hud-group">
+                <div class="sultan-badge" title="Sultan Mehmed II Level &amp; XP">
+                    <svg class="sultan-avatar" viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="20" cy="23" r="8" fill="#e6be9a" />
+                        <path d="M12 29c0-5 16-5 16 0v7H12z" fill="#9f2030" />
+                        <path d="M9 19c0-7 22-7 22 0-4 2-18 2-22 0z" fill="#f6efe0" />
+                        <path d="M19 9l2 4-2 2-2-2z" fill="#f0c96d" />
+                        <path d="M16 25c2 2 6 2 8 0" stroke="#3a241b" stroke-width="1.3" fill="none" />
+                    </svg>
+                    <div class="sultan-xp-wrap">
+                        <span id="hud-sultan-lvl" class="sultan-lvl-text">Lvl 1</span>
+                        <div class="xp-bar">
+                            <div id="hud-xp-fill" class="xp-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <button id="hud-speed-btn" class="hud-btn" title="Game Speed">1x</button>
+            </div>
+        </header>
+
+        <div class="stage-wrap">
+            <canvas id="game-canvas" width="960" height="600"></canvas>
+            <div id="mehter-border" class="mehter-border" hidden></div>
+
+            <div id="wave-banner" class="wave-banner" hidden>
+                <div id="wave-banner-date" class="wave-banner-date"></div>
+                <div id="wave-banner-title" class="wave-banner-title"></div>
+            </div>
+
+            <div id="tower-inspector" class="inspector" hidden>
+                <div class="inspector-info">
+                    <strong id="insp-name">Tower</strong>
+                    <span id="insp-stats">Stats</span>
+                </div>
+                <button id="insp-upgrade-btn" class="btn-gold">up 70</button>
+                <button id="insp-sell-btn" class="btn-primary">Sell</button>
+                <button id="insp-close-btn">✕</button>
+            </div>
+        </div>
+
+        <footer class="dock">
+            <div id="dock-hint" class="dock-hint">Pick a unit below, then tap open ground to build</div>
+            <div class="dock-main">
+                <div id="dock-towers" class="dock-group"></div>
+                <div id="dock-powers" class="dock-group"></div>
+                <div class="wave-box">
+                    <div id="wave-preview" class="wave-preview"></div>
+                    <button id="btn-start-wave" class="btn-primary start-wave-btn">Start Wave</button>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ================= PAUSE OVERLAY ================= -->
+    <div id="modal-pause" class="modal-backdrop" hidden>
+        <div class="modal-card">
+            <h2>Siege Paused</h2>
+            <p>Sultan Mehmed II awaits your command.</p>
+            <div class="modal-actions">
+                <button id="pause-resume-btn" class="btn-primary">Resume</button>
+                <button id="pause-music-btn">Music: ON</button>
+                <button id="pause-restart-btn">Restart</button>
+                <button id="pause-menu-btn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= END OVERLAY ================= -->
+    <div id="modal-end" class="modal-backdrop" hidden>
+        <div class="modal-card">
+            <h2 id="end-title">Conquest of Constantinople, 29 May 1453</h2>
+            <p id="end-subtitle"></p>
+            <div id="end-stats" class="stats-list"></div>
+            <div class="modal-actions">
+                <button id="end-again-btn" class="btn-primary">Fight Again</button>
+                <button id="end-menu-btn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
